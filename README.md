@@ -8,7 +8,7 @@
 
 Install one of the following graphical genome analysis platforms:
 * [CLC Gx]( https://resources.qiagenbioinformatics.com/manuals/clcgenomicsworkbench/900/index.php?manual=Download_installation.html) 
-* [UGENE](https://ugene.net/) 
+* [UGENE](https://ugene.net/) *(optional)*
 * [Jalview](https://www.jalview.org/)
 * [Mega7](https://megasoftware.net/)
 ---
