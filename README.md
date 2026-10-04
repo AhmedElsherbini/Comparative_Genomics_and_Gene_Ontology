@@ -327,7 +327,6 @@ Example:
 autocycler_full.sh reads.fastq.gz 16 4
 ```
 
-Autocycler generates multiple assemblies and performs assembly reconciliation to produce a higher-quality final assembly.
 
 
 # 📅 Week 3 — Microbial Genome Annotation & QC and Visualization  ​
