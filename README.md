@@ -76,13 +76,25 @@ cd REPOSITORY
 
 # 📅 Week 2 — Sequencing Data and Genome Assembly
 
+
+
 ## 1. Downloading Sequencing Data from NCBI SRA
+
+SRA Toolkit — Downloading & Processing Sequencing Data
+ [SRA Toolkit](https://www.ncbi.nlm.nih.gov/sra)
+and how to download from  [BV-BRC database](https://github.com/ncbi/sra-tools)
+
+using 
+
+```bash
+xargs -n 1 -I {} curl -s "https://www.bv-brc.org/api/genome_sequence/?eq(genome_id,{})&http_accept=application/dna+fasta" -o {}.fna < genome_ids.txt
+```
 
 We will work with several types of sequencing data:
 
 * Illumina short reads
 * Oxford Nanopore (ONT) long reads
-* PacBio long reads
+* PacBio long reads 
 * Hybrid Illumina + ONT data
 
 The main tools used are:
@@ -288,28 +300,9 @@ for file in *_R1_001.fastq.gz; do
 done
 ```
 
-### Parameters
 
-| Parameter   | Description                |
-| ----------- | -------------------------- |
-| `--cpus 16` | Use 16 CPU threads         |
-| `--ram 32`  | Allocate 32 GB RAM         |
-| `--trim`    | Trim reads before assembly |
-| `--outdir`  | Output directory           |
-| `--R1`      | Forward reads              |
-| `--R2`      | Reverse reads              |
 
-The output will be organized into one directory per sample.
 
-Example:
-
-```text
-sample1/
-├── contigs.fa
-├── contigs.gfa
-├── spades.log
-└── ...
-```
 
 The main assembly file is:
 
@@ -331,14 +324,6 @@ Example:
 
 ```bash
 autocycler_full.sh reads.fastq.gz 16 4
-```
-
-Here:
-
-```text
-reads.fastq.gz   → input long reads
-16               → number of CPU threads
-4                → number of assemblies
 ```
 
 Autocycler generates multiple assemblies and performs assembly reconciliation to produce a higher-quality final assembly.
