@@ -7,12 +7,9 @@
 ### 1. Install Genome Analysis Software
 
 Install one of the following graphical genome analysis platforms:
-* [CLC Gx]( https://resources.qiagenbioinformatics.com/manuals/clcgenomicsworkbench/900/index.php?manual=Download_installation.html) 
-* [UGENE](https://ugene.net/) *(optional)*
-* [Jalview](https://www.jalview.org/)
-* [Mega7](https://megasoftware.net/)
+* [CLC Gx]( https://resources.qiagenbioinformatics.com/manuals/clcgenomicsworkbench/900/index.php?manual=Download_installation.html)
+    Using CLC Gx, let them preview a closed Genome and a plasmid in GenBank format.
 
-  Using CLC Gx, let them preview a closed Genome and a plasmid in GenBank format.
 
 ---
 
@@ -336,8 +333,11 @@ Autocycler generates multiple assemblies and performs assembly reconciliation to
 # 📅 Week 3 — Microbial Genome Annotation & QC and Visualization  ​
 
 # 📅 Week 4 — Genomic similarity, taxonomic signals 
+* [Jalview](https://www.jalview.org/)
+
 
 # 📅 Week 5 —  ​Phylogenetics and phylogenomics analysis​
+* [Mega7](https://megasoftware.net/)
 
 # 📅 Week 6 — Pan-genome Analysis
 
