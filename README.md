@@ -11,9 +11,11 @@ Install one of the following graphical genome analysis platforms:
 * [UGENE](https://ugene.net/) *(optional)*
 * [Jalview](https://www.jalview.org/)
 * [Mega7](https://megasoftware.net/)
+
+  Using CLC Gx, let them preview a closed Genome and a plasmid in GenBank format.
+
 ---
 
-Using CLC Gx, let them preview a closed Genome and a plasmid in GenBank format.
 
 ### 2. Setting Up a Command-Line Environment
 
