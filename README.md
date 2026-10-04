@@ -13,6 +13,8 @@ Install one of the following graphical genome analysis platforms:
 * [Mega7](https://megasoftware.net/)
 ---
 
+Using CLC Gx, let them preview a closed Genome and a plasmid in GenBank format.
+
 ### 2. Setting Up a Command-Line Environment
 
 Learn the basics of working in a Linux/Unix command-line environment.
