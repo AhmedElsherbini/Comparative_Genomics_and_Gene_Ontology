@@ -8,7 +8,7 @@ SRA Toolkit — Downloading & Processing Sequencing Data
  [SRA Toolkit](https://www.ncbi.nlm.nih.gov/sra)
 
 
-How to download from  the [BV-BRC database](https://github.com/ncbi/sra-tools)
+How to download genomes from  the [BV-BRC database](https://github.com/ncbi/sra-tools)
 
 using 
 
