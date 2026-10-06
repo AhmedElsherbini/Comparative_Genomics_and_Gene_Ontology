@@ -62,7 +62,7 @@ mamba create -n genomics
 mamba activate genomics
 ```
 
-Why is mamba faster than conda?
+Why Mamba is faster than Conda?
 
 ---
 
