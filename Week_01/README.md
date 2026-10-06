@@ -62,6 +62,8 @@ mamba create -n genomics
 mamba activate genomics
 ```
 
+Why is mamba faster than conda?
+
 ---
 
 ### 4. Cloning GitHub Repositories
