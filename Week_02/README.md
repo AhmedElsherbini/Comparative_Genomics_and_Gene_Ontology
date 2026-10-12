@@ -150,7 +150,7 @@ fasterq-dump SRR12187017 --split-files
 These two datasets will be used together for **hybrid genome assembly**.
 
 ```bash
-unicycler -1 R1.fastq.gz -2 R2.fastq.gz  -l long_Read.fastq.gz -o output_dir
+unicycler -1 SRR12187017_1.fastq.gz -2 SRR12187017_2.fastq.gz -l SRR12187018.fastq.gz -o output_dir
 ```
 *Please remember that [Unicycler](https://github.com/rrwick/unicycler)  can be used for short-read only or for hybrid short-read/long-read*
 
