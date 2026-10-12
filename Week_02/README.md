@@ -122,11 +122,12 @@ Hybrid assembly combines:
 * **Illumina short reads** → high base accuracy
 * **ONT long reads** → long-range genomic information
 
-This combination can improve genome assembly quality and resolve repetitive regions.
+This combination improves genome assembly quality and resolves repetitive regions.
 
----
 
-## ONT Dataset
+
+
+###hy_long
 
 SRA/BioProject:
 
@@ -139,7 +140,7 @@ fasterq-dump SRR12187018 --split-files
 
 ---
 
-## Illumina Dataset
+#hy_illumina
 
 ```bash
 prefetch SRR12187017
@@ -147,6 +148,11 @@ fasterq-dump SRR12187017 --split-files
 ```
 
 These two datasets will be used together for **hybrid genome assembly**.
+
+```bash
+unicycler -1 R1.fastq.gz -2 R2.fastq.gz  -l long_Read.fastq.gz -o output_dir
+```
+*Please remember that [Unicycler](https://github.com/rrwick/unicycler)  can be used for short-read only or for hybrid short-read/long-read*
 
 ---
 
