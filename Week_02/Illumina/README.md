@@ -211,39 +211,13 @@ autocycler_full.sh reads.fastq.gz 16 4
 - Ensure sufficient computational resources.
 - Evaluate the final assembly for completeness, contiguity, and potential contamination.
 
----
 
-## 6. Recommended Workflow
 
-The general workflow for this practical is:
+## 6. 
 
-1. **Download:** Retrieve sequencing runs from NCBI SRA.
-2. **Convert:** Convert SRA files to FASTQ using `fasterq-dump`.
-3. **Compress:** Compress uncompressed FASTQ files with `gzip`.
-4. **Quality control:** Assess read quality and length distributions using suitable QC tools.
-5. **Assembly:** Use Shovill for Illumina reads or an appropriate long-read/hybrid assembly pipeline.
-6. **Evaluation:** Assess assembled genomes using QUAST.
-7. **Comparison:** Compare assembly statistics across samples and sequencing technologies.
-8. **Export:** Collect the final genome assemblies in FASTA format.
+#[quast](https://github.com/ablab/quast)
 
----
 
-## 7. Key Learning Objectives
-
-By the end of Week 2, you should be able to:
-
-- Retrieve sequencing data from the NCBI SRA.
-- Distinguish paired-end Illumina reads from long-read sequencing data.
-- Convert SRA runs into FASTQ files.
-- Run batch genome assembly using Bash loops.
-- Understand the differences between short-read, long-read, and hybrid assembly.
-- Locate assembled contigs in FASTA files.
-- Evaluate and compare assemblies using QUAST.
-
-## 8. Useful Resources
-
-- [NCBI Sequence Read Archive](https://www.ncbi.nlm.nih.gov/sra)
-- [SRA Toolkit documentation](https://github.com/ncbi/sra-tools)
-- [Shovill GitHub repository](https://github.com/tseemann/shovill)
-- [Autocycler documentation](https://github.com/rrwick/Autocycler/wiki/Very-quick-start)
-- [QUAST GitHub repository](https://github.com/ablab/quast)
+```bash
+for f in *.fa *.fasta; do [ -f "$f" ] && quast.py "$f" -o "quast_results/$(basename "${f%.*}")"; done
+```
