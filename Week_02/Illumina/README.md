@@ -215,7 +215,7 @@ autocycler_full.sh reads.fastq.gz 16 4
 
 ## 6. 
 
-#[quast](https://github.com/ablab/quast)
+To run [QUAST](https://github.com/ablab/quast)
 
 
 ```bash
