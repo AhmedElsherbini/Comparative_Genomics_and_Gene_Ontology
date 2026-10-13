@@ -258,3 +258,13 @@ Example:
 autocycler_full.sh reads.fastq.gz 16 4
 ```
 
+
+# 10. Run [QUAST](https://github.com/ablab/quast) for Assembly evaluation
+
+```bash
+for f in *.fa *.fasta; do [ -f "$f" ] && quast.py "$f" -o "quast_results/$(basename "${f%.*}")"; done
+```
+
+
+
+
