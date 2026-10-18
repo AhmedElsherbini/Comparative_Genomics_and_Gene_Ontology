@@ -26,10 +26,20 @@ xargs -n 1 -I {} curl -s "https://www.bv-brc.org/api/genome_sequence/?eq(genome_
 
 ### 2.1. Install or prokka and bakta 
 The following commands use `prefetch` to download SRA data and `fasterq-dump` to convert it into FASTQ files.
+runa prokka againt bacterial and virula genomes
+
+for bacteria 
+
+for viral 
+
+and bakta againt bacterial genomes
 
 
-
-## 6. 
+Let viuslaize our annotation
+upload the genomes to CLC workworkbecnk
+and see how genebank ir embl file look like
+searsh for name in 
+## 6. ruch checkM for complemntenes and 
 
 To run [QUAST](https://github.com/ablab/quast)
 
