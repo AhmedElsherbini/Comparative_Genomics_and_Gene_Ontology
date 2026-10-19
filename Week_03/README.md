@@ -17,9 +17,7 @@ Save the genome IDs in a text file named `genome_ids.txt`.
 Download the corresponding genome sequences in FASTA format:
 
 ```bash
-while read -r id; do
-    curl -L "https://www.bv-brc.org/api/genome_sequence/?eq(genome_id,${id})&http_accept=application/dna+fasta" -o "${id}.fna"
-done < genome_ids.txt
+xargs -n 1 -I {} curl -s "https://www.bv-brc.org/api/genome_sequence/?eq(genome_id,{})&http_accept=application/dna+fasta" -o {}.fna < genome_ids.txt
 ```
 
 ---
