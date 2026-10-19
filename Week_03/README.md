@@ -42,7 +42,7 @@ conda activate bakta
 
 ### 3.2. Run Prokka on Bacterial Genomes
 
-namely 111.111 and 222.222 
+namely **1396.3177.fna** and **288681.22.fna**
 
 ```bash
 for f in *.fa *.fasta *.fna; do
@@ -53,7 +53,7 @@ done
 
 ### 3.3. Run Prokka on Viral Genomes
 
-namely 111.111 and 222.222 
+namely **186538.476.fna** and **186538.476.fna**
 
 
 ```bash
