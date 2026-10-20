@@ -137,7 +137,7 @@ conda activate checkm
 Run CheckM on a directory containing genome FASTA files:
 
 ```bash
-checkm lineage_wf -x fna genome_directory checkm_output
+for f in *.fna; do n=$(basename "$f" .fna); mkdir -p "in_$n" && ln -sf "$(realpath "$f")" "in_$n/" && checkm lineage_wf -x fna -t 8 --tab_table -f "${n}_summary.tsv" "in_$n" "out_$n"; done```
 ```
 
 - `genome_directory`: Directory containing the genome FASTA files.
