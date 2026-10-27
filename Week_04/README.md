@@ -1,5 +1,5 @@
 # 📅 Week 4 — Genomic similarity, taxonomic signals 
-* [Jalview](https://www.jalview.org/)
+
 # 16S rRNA Classification from Bacterial Genomes
 (Barrnap + BLAST)
 
@@ -11,7 +11,6 @@
 ```
 genomes/*.fna  -->  Barrnap  -->  16S sequences  -->  BLAST vs 16S RefSeq  -->  best hits table
 ```
-
 
 ## Folder structure
 
@@ -206,50 +205,7 @@ Preview the result:
 column -t -s $'\t' best_hits.tsv | head
 ```
 
-## Interpreting the results
 
-| Percent identity | Typical interpretation |
-|------------------|------------------------|
-| ≥ 98.7% | Likely the same species |
-| ≥ 97% | Likely the same genus |
-| < 97% | Possibly a different genus; check carefully |
-
-These are rough guides and vary between bacterial groups. Also keep in mind:
-
-- **Check query coverage (`qcov`).** A high identity with low coverage is not a reliable match. Aim for > 95%.
-- **Look at more than the top hit.** If several different species have nearly identical scores, 16S alone cannot resolve them. Genome-level methods (ANI, e.g. with `fastANI` or `pyani`) are better for species assignment.
-- **Multiple 16S copies per genome** should all point to the same species. If they do not, check for contamination or misassembly.
-- **`-max_target_seqs` caveat:** BLAST returns the first N hits found, which are not always the best. Using 10 or more and then selecting by bit score (Step 6) is more reliable.
-
-## Troubleshooting
-
-### `BLAST Database error: No alias or index file found for nucleotide database`
-
-BLAST cannot find the database files.
-
-1. Check that the files exist: `ls db/` (you should see `16S_ribosomal_RNA.*` files).
-2. If empty, redownload (Step 4).
-3. Use `export BLASTDB=$PWD/db` and call `-db 16S_ribosomal_RNA`, or give the absolute path to `-db`.
-4. Confirm with `blastdbcmd -db db/16S_ribosomal_RNA -info`.
-
-If `update_blastdb.pl` fails, use the manual `wget` download. To see which databases are available:
-
-```bash
-update_blastdb.pl --showall | grep -i 16S
-```
-
-### Empty Barrnap output for a genome
-
-The assembly may be too fragmented to contain a complete 16S gene, or the file may not be bacterial. Check the GFF:
-
-```bash
-grep -c "16S" barrnap_out/${name}.gff
-```
-
-## Tools and references
-
-- Barrnap: <https://github.com/tseemann/barrnap>
-- SeqKit: <https://bioinf.shenwei.me/seqkit/>
 - NCBI BLAST+: <https://blast.ncbi.nlm.nih.gov/doc/blast-help/>
 - NCBI 16S RefSeq (Targeted Loci): <https://www.ncbi.nlm.nih.gov/refseq/targetedloci/>
 - MAFFT: <https://mafft.cbrc.jp/alignment/software/>
