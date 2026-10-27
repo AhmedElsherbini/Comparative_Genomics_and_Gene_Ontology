@@ -40,18 +40,9 @@ tar -xzvf k2_viral_20240112.tar.gz
 If all your FASTA files are in the same directory, use this Bash loop:
 
 ```bash
-mkdir -p results
+mkdir -p results logs; for f in *.fasta; do n=$(basename "$f" .fasta); kraken2 --db ~/databases/kraken2_viral --threads 16 --use-names --report "results/${n}_report.txt" --output "results/${n}_results.txt" "$f" 2> "logs/${n}.log"; done
 
-for file in fasta/*.fasta; do
-    name=$(basename "$file" .fasta)
 
-    kraken2 \
-      --db ~/databases/kraken2_viral \
-      --threads 16 \
-      --report "results/${name}_report.txt" \
-      --output "results/${name}_results.txt" \
-      "$file"
-done
 ```
 
 If your files use `.fa` or `.fna` extensions, adjust the file pattern accordingly.
