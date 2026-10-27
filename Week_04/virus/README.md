@@ -86,9 +86,3 @@ For each FASTA file, Kraken 2 generates:
 
 The report lists taxonomic assignments, taxonomic IDs, sequence counts, and percentages.
 
-## 7. Important considerations
-
-- A viral-only database is appropriate for classifying sequences suspected to be viral. It cannot reliably exclude nonviral origins.
-- If the FASTA files contain unknown sequences, validate important matches using BLAST against a broader reference database.
-- If a FASTA file contains a complete viral genome, Kraken 2 can classify its sequence, but it does not replace detailed genome-level taxonomic or phylogenetic analysis.
-- Classification accuracy depends on sequence quality and the representation of related viruses in the database.
