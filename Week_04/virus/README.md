@@ -16,9 +16,10 @@ project/
 └── results/
 ```
 
-## 2. Activate the Conda environment
+## 2.Make and activate the Conda environment
 
 ```bash
+mamba create -n virus_taxonomy -c conda-forge -c bioconda kraken2 -y
 conda activate virus_taxonomy
 ```
 
