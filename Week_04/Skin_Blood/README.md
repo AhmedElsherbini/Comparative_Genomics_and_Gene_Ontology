@@ -48,6 +48,6 @@ https://cge.food.dtu.dk/services/KmerFinder/
 
 For each reference genome:
 
-1. Upload `reference` FASTA 1 and 2.
+Upload `reference` FASTA 1 and 2.
 
 
