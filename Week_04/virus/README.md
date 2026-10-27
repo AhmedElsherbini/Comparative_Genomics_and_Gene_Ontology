@@ -23,16 +23,15 @@ mamba create -n virus_taxonomy -c conda-forge -c bioconda kraken2 -y
 conda activate virus_taxonomy
 ```
 
-## 3. Build the viral database
+## 3. Build the (pre-bulit indexed) viral database
 
 Run these commands only once, unless you need to update the database.
 
 ```bash
 mkdir -p ~/databases/kraken2_viral
-
-kraken2-build --download-taxonomy --use-ftp --db ~/databases/kraken2_viral
-kraken2-build --download-library viral --use-ftp --db ~/databases/kraken2_viral
-kraken2-build --build --db ~/databases/kraken2_viral --threads 8
+cd ~/databases/kraken2_viral
+wget https://genome-idx.s3.amazonaws.com/kraken/k2_viral_20240112.tar.gz
+tar -xzvf k2_viral_20240112.tar.gz
 ```
 
 
