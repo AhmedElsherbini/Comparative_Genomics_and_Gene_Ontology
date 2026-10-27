@@ -35,20 +35,8 @@ kraken2-build --download-library viral --use-ftp --db ~/databases/kraken2_viral
 kraken2-build --build --db ~/databases/kraken2_viral --threads 8
 ```
 
-## 4. Classify one FASTA file
 
-```bash
-mkdir -p results
-
-kraken2 \
-  --db ~/databases/kraken2_viral \
-  --threads 16 \
-  --report results/HIV_report.txt \
-  --output results/HIV_results.txt \
-  fasta/HIV.fasta
-```
-
-## 5. Classify multiple FASTA files automatically
+## 4. Classify multiple FASTA files automatically
 
 If all your FASTA files are in the same directory, use this Bash loop:
 
