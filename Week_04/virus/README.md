@@ -30,18 +30,9 @@ Run these commands only once, unless you need to update the database.
 ```bash
 mkdir -p ~/databases/kraken2_viral
 
-kraken2-build \
-  --download-taxonomy \
-  --db ~/databases/kraken2_viral
-
-kraken2-build \
-  --download-library viral \
-  --db ~/databases/kraken2_viral
-
-kraken2-build \
-  --build \
-  --db ~/databases/kraken2_viral \
-  --threads 16
+kraken2-build --download-taxonomy --use-ftp --db ~/databases/kraken2_viral
+kraken2-build --download-library viral --use-ftp --db ~/databases/kraken2_viral
+kraken2-build --build --db ~/databases/kraken2_viral --threads 8
 ```
 
 ## 4. Classify one FASTA file
