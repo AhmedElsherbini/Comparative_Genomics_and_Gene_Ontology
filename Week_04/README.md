@@ -61,28 +61,9 @@ done
 - `--outseq` writes the rRNA sequences to a FASTA file.
 - The GFF annotation goes to standard output, so it is redirected to a file.
 
-### Faster: run genomes in parallel
 
-```bash
-ls genomes/*.fna | parallel -j 8 '
-    name=$(basename {} .fna)
-    barrnap --kingdom bac --threads 1 --quiet \
-        --outseq barrnap_out/${name}_rRNA.fasta {} > barrnap_out/${name}.gff
-'
-```
 
-Use `--threads 1` per job so you do not oversubscribe your CPUs.
-
-### Check which genomes have no 16S
-
-```bash
-for f in barrnap_out/*_rRNA.fasta; do
-    n=$(grep -c "16S_rRNA" "$f")
-    [ "$n" -eq 0 ] && echo "No 16S: $(basename "$f")"
-done
-```
-
-## Step 3: Keep only 16S sequences
+## Step 2: Keep only 16S sequences
 
 This step keeps only 16S records, simplifies the headers, and adds the genome name as a prefix so sequences from different genomes can be told apart.
 
@@ -107,7 +88,7 @@ seqkit stats all_16S_unique.fasta
 
 ### Remove partial or short sequences (recommended)
 
-A complete 16S gene is about 1,500 bp. Remove anything much shorter:
+A complete 16S gene is about 1,600 bp. Remove anything much shorter:
 
 ```bash
 seqkit seq -m 1300 all_16S_unique.fasta > all_16S_filtered.fasta
@@ -115,20 +96,13 @@ seqkit seq -m 1300 all_16S_unique.fasta > all_16S_filtered.fasta
 
 If you use the filtered file, replace `all_16S_unique.fasta` with `all_16S_filtered.fasta` in the next steps.
 
-### Optional: keep only one 16S per genome 
-Many genomes contain several 16S copies. To keep only the longest per genome:
 
-```bash
-for f in 16S_out/*_16S.fasta; do
-    seqkit sort --by-length --reverse "$f" | seqkit head -n 1
-done > all_16S_longest.fasta
-```
-
-## Step 4: Download the BLAST database
+## Step 3: Download the BLAST database
 
 NCBI provides a curated 16S rRNA database built from type strains in RefSeq (Targeted Loci project).
 
 ```bash
+mkdir db
 cd db
 update_blastdb.pl --decompress 16S_ribosomal_RNA
 cd ..
@@ -143,22 +117,11 @@ tar -xzvf 16S_ribosomal_RNA.tar.gz
 cd ..
 ```
 
-Verify the database:
-
-```bash
-ls db/
-blastdbcmd -db db/16S_ribosomal_RNA -info
-```
 
 You should see files such as `16S_ribosomal_RNA.nhr`, `.nin`, `.nsq`, and the info command should report the number of sequences.
 
-Tell BLAST where the database lives (this avoids path errors):
 
-```bash
-export BLASTDB=$PWD/db
-```
-
-## Step 5: Run BLAST
+## Step 4: Run BLAST
 
 ```bash
 blastn -query all_16S_unique.fasta \
@@ -189,7 +152,7 @@ echo -e "query\tsubject\tpident\tlength\tqcov\tevalue\tbitscore\tdescription" \
   | cat - blast_hits.tsv > blast_hits_with_header.tsv
 ```
 
-## Step 6: Get the best hit per sequence
+## Step 5: Get the best hit per sequence
 
 ```bash
 sort -k1,1 -k7,7nr blast_hits.tsv | awk '!seen[$1]++' > best_hits.tsv
@@ -197,10 +160,5 @@ sort -k1,1 -k7,7nr blast_hits.tsv | awk '!seen[$1]++' > best_hits.tsv
 
 This sorts by query name and then by bit score (column 7, descending), and keeps the first line (best hit) for each query.
 
-Preview the result:
-
-```bash
-column -t -s $'\t' best_hits.tsv | head
-```
 
 
