@@ -9,10 +9,10 @@ Example directory:
 ```text
 project/
 ├── fasta/
-│   ├── HIV.fasta
-│   ├── SARS_CoV_2.fasta
-│   ├── HBV.fasta
-│   └── Ebola.fasta
+│   ├── S.fasta
+│   ├── D.fasta
+│   ├── E.fasta
+│   
 └── results/
 ```
 
