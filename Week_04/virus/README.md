@@ -1,4 +1,4 @@
-# Kraken 2: Viral Taxonomy Identification from FASTA Files
+# P3: Kraken 2: Viral Taxonomy Identification from FASTA Files
 
 ## 1. Input files
 
