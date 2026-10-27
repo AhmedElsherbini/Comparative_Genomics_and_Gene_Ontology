@@ -1,4 +1,4 @@
-# Tutorial: Genome Comparison Using ANIclustermap and Species Identification Using KmerFinder
+# P2: Genome Comparison Using ANIclustermap and Species Identification Using KmerFinder
 
 ## 1. Install ANIclustermap
 
