@@ -10,19 +10,6 @@
 genomes/*.fna  -->  Barrnap  -->  16S sequences  -->  BLAST vs 16S RefSeq  -->  best hits table
 ```
 
-## Folder structure
-
-```
-project/
-├── genomes/            # your input .fna files
-├── barrnap_out/        # barrnap results (created by the pipeline)
-├── 16S_out/            # per-genome 16S FASTA files
-├── db/                 # BLAST database
-├── all_16S_unique.fasta
-├── blast_hits.tsv
-└── best_hits.tsv
-```
-
 Create the working folders:
 
 ```bash
@@ -63,7 +50,7 @@ done
 
 
 
-## Step 2: Keep only 16S sequences
+## Step 3: Keep only 16S sequences
 
 This step keeps only 16S records, simplifies the headers, and adds the genome name as a prefix so sequences from different genomes can be told apart.
 
@@ -97,7 +84,7 @@ seqkit seq -m 1300 all_16S_unique.fasta > all_16S_filtered.fasta
 If you use the filtered file, replace `all_16S_unique.fasta` with `all_16S_filtered.fasta` in the next steps.
 
 
-## Step 3: Download the BLAST database
+## Step 4: Download the BLAST database
 
 NCBI provides a curated 16S rRNA database built from type strains in RefSeq (Targeted Loci project).
 
@@ -121,7 +108,7 @@ cd ..
 You should see files such as `16S_ribosomal_RNA.nhr`, `.nin`, `.nsq`, and the info command should report the number of sequences.
 
 
-## Step 4: Run BLAST
+## Step 5: Run BLAST
 
 ```bash
 blastn -query all_16S_unique.fasta \
