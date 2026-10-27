@@ -1,6 +1,6 @@
 # 📅 Week 4 — Genomic similarity, taxonomic signals 
 
-# 16S rRNA Classification from Bacterial Genomes
+# Basic (16S rRNA Classification from Bacterial Genomes)
 (Barrnap + BLAST)
 
 
