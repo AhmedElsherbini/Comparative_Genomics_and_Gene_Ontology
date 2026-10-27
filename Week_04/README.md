@@ -3,8 +3,6 @@
 # 16S rRNA Classification from Bacterial Genomes
 (Barrnap + BLAST)
 
-## Table of Contents
----
 
 ## Overview
 
@@ -206,7 +204,3 @@ column -t -s $'\t' best_hits.tsv | head
 ```
 
 
-- NCBI BLAST+: <https://blast.ncbi.nlm.nih.gov/doc/blast-help/>
-- NCBI 16S RefSeq (Targeted Loci): <https://www.ncbi.nlm.nih.gov/refseq/targetedloci/>
-- MAFFT: <https://mafft.cbrc.jp/alignment/software/>
-- IQ-TREE: <http://www.iqtree.org/>
