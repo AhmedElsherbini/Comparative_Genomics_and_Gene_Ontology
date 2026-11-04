@@ -1,6 +1,5 @@
-# 📅 Week 5 — Genomic similarity, taxonomic signals 
+# 📅 Week 5 —  Phylogenetic Analysis Tutorial
 
-# Phylogenetic Analysis Tutorial
 
 A practical guide to multiple sequence alignment, phylogenetic tree construction, and visualization using different bioinformatics tools.
 
