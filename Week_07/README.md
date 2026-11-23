@@ -1,199 +1,221 @@
-
-# 📅 Week 7 — Comparative genomics/ genetics & population genomics​
-
+# 📅 Week 7 — Comparative Genomics and Population Genetics
 
 # Comparative Genomics Tutorial
 
-A hands-on tutorial for visualizing and comparing genomes, operons, gene content, and SNPs using command-line and Python/R tools.
+A hands-on tutorial for visualizing and comparing genomes, operons, gene content, and SNPs using command-line tools and Python/R.
 
 ## Contents
 
-
 1. [Visualize one genome (GenoVi)](#1-visualize-one-genome-genovi)
 2. [Align and visualize two genomes (pyGenomeViz)](#2-align-and-visualize-two-genomes-pygenomeviz)
-3. [Visualize a single operon (gggenes)](#3-visualize-a-single-operon-gggenes)
+3. [Visualize a single operon (GeneViewer)](#3-visualize-a-single-operon-geneviewer)
 4. [Align and visualize two operons (clinker)](#4-align-and-visualize-two-operons-clinker)
-5. [Gene presence/absence from Panaroo output](#5-gene-presenceabsence-from-panaroo-output)
+5. [Gene presence/absence analysis using Panaroo output](#5-gene-presenceabsence-analysis-from-panaroo-output)
 6. [SNP calling with Snippy](#6-snp-calling-with-snippy)
 7. [Troubleshooting](#troubleshooting)
 
 ---
 
-
 ## 1. Visualize one genome (GenoVi)
 
-[GenoVi](https://github.com/robotoD/GenoVi) draws a circular map of a genome from a GenBank file.
+[GenoVi](https://github.com/robotoD/GenoVi) generates circular genome maps from GenBank files.
 
-**Install**
+### Install
 
 ```bash
-conda create genovi
-python m pip install genovi
+conda create -n genovi python
+conda activate genovi
+python -m pip install GenoVi
 ```
 
-GenoVi depends on Circos and a few other tools. See the GenoVi README for the full dependency list.
+GenoVi depends on Circos and several other tools. See the GenoVi README for the complete list of dependencies and installation instructions.
 
-**Run**
+### Run
 
 ```bash
 genovi -i data/genome1.gbk -s complete
 ```
 
-* `-i`: input GenBank file
-* `-s`: assembly status (`complete` or `draft`)
+- `-i`: Input GenBank file.
+- `-s`: Assembly status (`complete` or `draft`).
 
-**Output:** a circular genome map (PNG/SVG) showing genes, GC content, and GC skew.
+**Output:** A circular genome map (PNG/SVG) showing genomic features, GC content, and GC skew.
 
 ---
 
 ## 2. Align and visualize two genomes (pyGenomeViz)
 
-[pyGenomeViz](https://github.com/moshi4/pyGenomeViz) aligns genomes and draws the links between similar regions.
+[pyGenomeViz](https://github.com/moshi4/pyGenomeViz) visualizes genomic comparisons by displaying genome tracks and connecting homologous regions between genomes.
 
-**Install**
+### Install
 
 ```bash
-conda create pygenomeviz
-python m pip install pygenomeviz
+conda create -n pygenomeviz python
+conda activate pygenomeviz
+python -m pip install pyGenomeViz
 ```
 
-**Option A: command line**
+### Option A: Command line
 
 ```bash
 pgv-mummer --gbk_resources data/genome1.gbk data/genome2.gbk -o results/pgv_output
 ```
 
-Other aligners are available (`pgv-mmseqs`, `pgv-blast`, `pgv-pmauve`). Choose based on how closely related the genomes are.
+Other aligners are available, such as `pgv-mmseqs`, `pgv-blast`, and `pgv-pmauve`. Choose an aligner based on the similarity and characteristics of the genomes being compared.
 
-**Option B: gui**
-just run
-```python
+### Option B: GUI
+
+Launch the graphical user interface:
+
+```bash
 pgv-gui
 ```
 
-> The Python example draws both genomes but does not add alignment links. Use the command-line option (or see the pyGenomeViz docs) to include them.
+> The Python GUI allows you to draw and visualize the genomes, but it does not automatically generate alignment links between them. Use the command-line workflow (or refer to the pyGenomeViz documentation) to include links between homologous regions.
 
 ---
 
-## 3. Visualize a single operon (gggenes)
+## 3. Visualize a single operon (GeneViewer)
 
-use the script above and see the magick
+Use the GeneViewer Python script provided above to visualize an individual operon or genomic region. See the example figure for the expected output.
 
-conda crate geneviewer
+### Install
+
+```bash
+conda create -n geneviewer python
+conda activate geneviewer
 python -m pip install geneviewer
-
 ```
-geneviewer_gbk.py -i nice_operon.gbk
 
+### Run
+
+```bash
+python geneviewer_gbk.py -i nice_operon.gbk
+```
+
+---
 
 ## 4. Align and visualize two operons (clinker)
 
-[clinker](https://github.com/gamcil/clinker) aligns gene clusters and produces an interactive HTML figure.
+[clinker](https://github.com/gamcil/clinker) compares gene clusters and generates interactive visualizations showing gene similarities and organization.
 
-**Install**
+### Install
 
 ```bash
-conda crate -m clinker
-pythnon -m pip install clinker
+conda create -n clinker python
+conda activate clinker
+python -m pip install clinker
 ```
 
-**Run**
+### Run
 
 ```bash
 clinker data/operon1.gbk data/operon2.gbk -p results/clinker_plot.html
 ```
 
-* `-p`: save an interactive HTML plot
-* Open the HTML file in a browser to explore gene links and identity scores.
+- `-p`: Specify the output file for the interactive plot.
+- Open the resulting HTML file in a browser to explore gene links, sequence similarities, and identity scores.
 
-needs alot of habindg
+> **Note:** This analysis requires a considerable amount of computing time, depending on the number and size of the genomic regions being compared.
+
 ---
 
-## 5. Gene presence/absence from Panaroo output
+## 5. Gene presence/absence analysis from Panaroo output
 
-[Panaroo](https://github.com/gtonkinhill/panaroo) builds a pangenome from annotated assemblies (GFF files).
+[Panaroo](https://github.com/gtonkinhill/panaroo) builds a pangenome from annotated genome assemblies using GFF files.
 
-**Install and run**
+### Install
 
 ```bash
 conda install -c bioconda panaroo
+```
 
- python find_species_unique_genes.py gene_presence_absence.csv \
+### Analyze gene presence/absence
+
+Once Panaroo has been run, you can use the `gene_presence_absence.csv` output file to identify genes that are unique to or enriched in specific groups.
+
+For example:
+
+```bash
+python find_species_unique_genes.py gene_presence_absence.csv \
     --group-a-prefix Species_a \
     --group-b-prefix Species_b
 ```
-wlays make sure that specie a and b have two differe prefix
 
-
+> **Important:** Make sure that the genome identifiers belonging to Species A and Species B have distinct prefixes so that the script can correctly distinguish between the two groups.
 
 ---
 
 ## 6. SNP calling with Snippy
 
-[Snippy](https://github.com/tseemann/snippy) maps sequences to a reference with BWA-MEM, calls variants, and annotates their effects with snpEff.
+[Snippy](https://github.com/tseemann/snippy) identifies variants by mapping sequencing reads or assembled contigs against a reference genome. It uses BWA for mapping and SnpEff for annotating variant effects.
 
-**Install**
+### Install
 
 ```bash
 conda install -c bioconda snippy
 ```
 
-**Inputs**
+### Inputs
 
-* Reference: GenBank file (so variants can be annotated)
-* Query genome: assembled contigs (FASTA) or raw reads (FASTQ)
+- **Reference genome:** GenBank file (recommended when annotation information is available).
+- **Query genome:** Assembled contigs (FASTA) or raw sequencing reads (FASTQ).
 
-**Run on assembled genomes (FASTA vs. reference)**
+### Run on assembled genomes (FASTA vs. reference)
 
 ```bash
 for sample in relative1 relative2; do
-  snippy --outdir results/snippy_${sample} \
-         --ref data/reference.gbk \
-         --ctgs data/${sample}.fasta
+    snippy --outdir results/snippy_${sample} \
+        --ref data/reference.gbk \
+        --ctgs data/${sample}.fasta
 done
 ```
 
-**Run on raw reads instead**
+### Run on raw reads instead
 
 ```bash
 snippy --outdir results/snippy_sample \
-       --ref data/reference.gbk \
-       --R1 reads_R1.fastq.gz --R2 reads_R2.fastq.gz
+    --ref data/reference.gbk \
+    --R1 reads_R1.fastq.gz \
+    --R2 reads_R2.fastq.gz
 ```
 
-**Combine results into a core SNP alignment**
+### Combine results into a core SNP alignment
 
 ```bash
 snippy-core --ref results/snippy_relative1/ref.fa \
-            --prefix results/core \
-            results/snippy_relative1 results/snippy_relative2
+    --prefix results/core \
+    results/snippy_relative1 \
+    results/snippy_relative2
 ```
 
-**Key output files**
+### Key output files
 
 | File | Description |
-|------|-------------|
+|---|---|
 | `snps.vcf` | Variants in VCF format |
 | `snps.tab` | Human-readable variant table with annotations |
-| `snps.html` | Browsable report |
-| `core.aln` | Core SNP alignment (from `snippy-core`) |
+| `snps.html` | Interactive/browsable report |
+| `core.aln` | Core SNP alignment generated by `snippy-core` |
 
-> In human genetics this process is usually called *variant calling*. For bacterial genomes, the same idea is applied to haploid genomes against a close reference.
+> In human genetics, this process is generally referred to as **variant calling**. In bacterial genomics, the same approach is commonly used to identify SNPs and other variants in haploid genomes by comparing them against a closely related reference genome.
 
 ---
 
 ## Troubleshooting
 
-* **Command not found:** make sure the right Conda environment is active (`conda activate <env>`).
-* **GenBank parsing errors:** confirm your `.gbk` file contains `CDS` features and a valid `LOCUS` line.
-* **Dependency conflicts:** install each tool in its own Conda environment.
-* **Few or no SNPs found:** check that the reference and query genomes are closely related.
+- **Command not found:** Make sure the correct Conda environment is activated (`conda activate <environment>`).
+- **GenBank parsing errors:** Confirm that your `.gbk` file contains CDS features and a valid `LOCUS` line.
+- **Dependency conflicts:** Install each tool in its own Conda environment to avoid conflicts.
+- **Few or no SNPs detected:** Check the similarity between the reference and query genomes, as well as the quality and completeness of the assemblies.
+
+---
 
 ## References
 
-* GenoVi: https://github.com/robotoD/GenoVi
-* pyGenomeViz: https://github.com/moshi4/pyGenomeViz
-* gggenes: https://github.com/wilkox/gggenes
-* clinker: https://github.com/gamcil/clinker
-* Panaroo: https://github.com/gtonkinhill/panaroo
-* Snippy: https://github.com/tseemann/snippy
+- GenoVi: https://github.com/robotoD/GenoVi
+- pyGenomeViz: https://github.com/moshi4/pyGenomeViz
+- GeneViewer: Custom Python script provided in this repository.
+- clinker: https://github.com/gamcil/clinker
+- Panaroo: https://github.com/gtonkinhill/panaroo
+- Snippy: https://github.com/tseemann/snippy
