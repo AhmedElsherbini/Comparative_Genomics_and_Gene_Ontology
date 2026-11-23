@@ -8,47 +8,17 @@ A hands-on tutorial for visualizing and comparing genomes, operons, gene content
 
 ## Contents
 
-1. [Setup](#setup)
-2. [Visualize one genome (GenoVi)](#1-visualize-one-genome-genovi)
-3. [Align and visualize two genomes (pyGenomeViz)](#2-align-and-visualize-two-genomes-pygenomeviz)
-4. [Visualize a single operon (gggenes)](#3-visualize-a-single-operon-gggenes)
-5. [Align and visualize two operons (clinker)](#4-align-and-visualize-two-operons-clinker)
-6. [Gene presence/absence from Panaroo output](#5-gene-presenceabsence-from-panaroo-output)
-7. [SNP calling with Snippy](#6-snp-calling-with-snippy)
-8. [Troubleshooting](#troubleshooting)
+
+1. [Visualize one genome (GenoVi)](#1-visualize-one-genome-genovi)
+2. [Align and visualize two genomes (pyGenomeViz)](#2-align-and-visualize-two-genomes-pygenomeviz)
+3. [Visualize a single operon (gggenes)](#3-visualize-a-single-operon-gggenes)
+4. [Align and visualize two operons (clinker)](#4-align-and-visualize-two-operons-clinker)
+5. [Gene presence/absence from Panaroo output](#5-gene-presenceabsence-from-panaroo-output)
+6. [SNP calling with Snippy](#6-snp-calling-with-snippy)
+7. [Troubleshooting](#troubleshooting)
 
 ---
 
-## Setup
-
-The easiest way to install everything is with [Conda](https://docs.conda.io/) / [Mamba](https://mamba.readthedocs.io/).
-
-```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
-
-# Create one environment per tool group to avoid dependency conflicts
-conda create -n genomics-viz -c conda-forge -c bioconda python=3.10 pip
-conda activate genomics-viz
-```
-
-Suggested folder layout:
-
-```
-.
-├── data/
-│   ├── genome1.gbk
-│   ├── genome2.gbk
-│   ├── reference.gbk
-│   ├── relative1.fasta
-│   └── relative2.fasta
-├── results/
-└── README.md
-```
-
-> **Tip:** Tool options change between versions. If a command fails, run `<tool> --help` to check the current flags.
-
----
 
 ## 1. Visualize one genome (GenoVi)
 
@@ -57,7 +27,8 @@ Suggested folder layout:
 **Install**
 
 ```bash
-pip install genovi
+conda create genovi
+python m pip install genovi
 ```
 
 GenoVi depends on Circos and a few other tools. See the GenoVi README for the full dependency list.
@@ -82,7 +53,8 @@ genovi -i data/genome1.gbk -s complete
 **Install**
 
 ```bash
-pip install pygenomeviz
+conda create pygenomeviz
+python m pip install pygenomeviz
 ```
 
 **Option A: command line**
@@ -93,20 +65,10 @@ pgv-mummer --gbk_resources data/genome1.gbk data/genome2.gbk -o results/pgv_outp
 
 Other aligners are available (`pgv-mmseqs`, `pgv-blast`, `pgv-pmauve`). Choose based on how closely related the genomes are.
 
-**Option B: Python**
-
+**Option B: gui**
+just run
 ```python
-from pygenomeviz import GenomeViz
-from pygenomeviz.parser import Genbank
-
-gv = GenomeViz()
-for path in ["data/genome1.gbk", "data/genome2.gbk"]:
-    gbk = Genbank(path)
-    track = gv.add_feature_track(gbk.name, gbk.get_seqid2size())
-    for seqid, features in gbk.get_seqid2features("CDS").items():
-        track.get_segment(seqid).add_features(features)
-
-gv.savefig("results/two_genomes.png")
+pgv-gui
 ```
 
 > The Python example draws both genomes but does not add alignment links. Use the command-line option (or see the pyGenomeViz docs) to include them.
@@ -115,41 +77,14 @@ gv.savefig("results/two_genomes.png")
 
 ## 3. Visualize a single operon (gggenes)
 
-[gggenes](https://github.com/wilkox/gggenes) is an R package that draws gene arrows with ggplot2.
+use the script above and see the magick
 
-**Install (in R)**
+conda crate geneviewer
+python -m pip install geneviewer
 
-```r
-install.packages(c("ggplot2", "gggenes"))
 ```
+geneviewer_gbk.py -i nice_operon.gbk
 
-**Run**
-
-```r
-library(ggplot2)
-library(gggenes)
-
-# Replace with your own operon coordinates
-operon <- data.frame(
-  molecule    = "my_operon",
-  gene        = c("geneA", "geneB", "geneC", "geneD"),
-  start       = c(1000, 2200, 3500, 4600),
-  end         = c(2100, 3400, 4500, 5800),
-  orientation = c(1, 1, 1, 1)
-)
-
-p <- ggplot(operon, aes(xmin = start, xmax = end, y = molecule,
-                        fill = gene, forward = orientation)) +
-  geom_gene_arrow() +
-  geom_gene_label(aes(label = gene)) +
-  theme_genes()
-
-ggsave("results/operon.png", p, width = 8, height = 2)
-```
-
-* `forward = 1` draws the arrow left to right, `forward = 0` right to left.
-
----
 
 ## 4. Align and visualize two operons (clinker)
 
@@ -158,7 +93,8 @@ ggsave("results/operon.png", p, width = 8, height = 2)
 **Install**
 
 ```bash
-pip install clinker
+conda crate -m clinker
+pythnon -m pip install clinker
 ```
 
 **Run**
@@ -170,6 +106,7 @@ clinker data/operon1.gbk data/operon2.gbk -p results/clinker_plot.html
 * `-p`: save an interactive HTML plot
 * Open the HTML file in a browser to explore gene links and identity scores.
 
+needs alot of habindg
 ---
 
 ## 5. Gene presence/absence from Panaroo output
@@ -181,32 +118,13 @@ clinker data/operon1.gbk data/operon2.gbk -p results/clinker_plot.html
 ```bash
 conda install -c bioconda panaroo
 
-panaroo -i data/gffs/*.gff -o results/panaroo --clean-mode strict
+ python find_species_unique_genes.py gene_presence_absence.csv \
+    --group-a-prefix Species_a \
+    --group-b-prefix Species_b
 ```
+wlays make sure that specie a and b have two differe prefix
 
-**Key output files**
 
-| File | Description |
-|------|-------------|
-| `gene_presence_absence.csv` | Gene presence/absence table with annotations |
-| `gene_presence_absence.Rtab` | Binary matrix (1 = present, 0 = absent) |
-| `summary_statistics.txt` | Core, soft-core, shell, and cloud gene counts |
-
-**Visualize the presence/absence matrix (Python)**
-
-```python
-import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
-
-df = pd.read_csv("results/panaroo/gene_presence_absence.Rtab", sep="\t", index_col=0)
-
-# Keep only variable genes (present in some genomes but not all)
-variable = df[(df.sum(axis=1) > 0) & (df.sum(axis=1) < df.shape[1])]
-
-sns.clustermap(variable, cmap="Blues", cbar=False, yticklabels=False, figsize=(8, 10))
-plt.savefig("results/presence_absence_heatmap.png", dpi=300)
-```
 
 ---
 
