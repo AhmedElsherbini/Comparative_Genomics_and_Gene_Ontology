@@ -1,5 +1,4 @@
-# 📅 Week 7 — Comparative Genomics and Population Genetics
-
+# 📅 Week 7 — Comparative Genomics 
 # Comparative Genomics Tutorial
 
 A hands-on tutorial for visualizing and comparing genomes, operons, gene content, and SNPs using command-line tools and Python/R.
