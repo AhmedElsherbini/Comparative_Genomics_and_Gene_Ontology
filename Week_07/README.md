@@ -19,7 +19,7 @@ A hands-on tutorial for visualizing and comparing genomes, operons, gene content
 | Analysis | Input files |
 |---|---|
 | Visualize one genome | `Genovi_genome.gbk` |
-| Align two genomes | `YP_*.gbk` (two files) |
+| Align two genomes | `YP_*(02/16).gbk` (two files) |
 | Visualize one operon | `nice_operon.gbk` |
 | Operon/ BGC comparison | `BGC_1.gbk`, `BGC_2.gbk`, `BGC_3.gbk` |
 | Gene presence/absence | one `.gbk` or `.gff` per genome |
