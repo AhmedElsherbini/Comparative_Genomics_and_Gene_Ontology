@@ -16,7 +16,23 @@ A hands-on tutorial for visualizing and comparing genomes, operons, gene content
 ---
 ```bash
 Input files
+viuslize one geoned
 
+align two genomnes
+YP_ files.gbk
+
+viuslzie one oepr
+nice_opern.gbk
+and
+
+Gene presnse/abasne analysis
+and
+aligna and vauuslzi two operons
+
+snp analysis
+1.fna
+2.fna
+Ref.gbk
 ```
 
 ## 1. Visualize one genome (GenoVi)
