@@ -14,26 +14,17 @@ A hands-on tutorial for visualizing and comparing genomes, operons, gene content
 7. [Troubleshooting](#troubleshooting)
 
 ---
-```bash
-Input files
-viuslize one geoned
+## Input files
 
-align two genomnes
-YP_ files.gbk
+| Analysis | Input files |
+|---|---|
+| Visualize one genome | `genome.gbk` |
+| Align two genomes | `YP_*.gbk` (two files) |
+| Visualize one operon | `nice_operon.gbk` |
+| Operon/ BGC comparison | `BGC_1.gbk`, `BGC_2.gbk`, `BGC_3.gbk` |
+| Gene presence/absence | one `.gbk` or `.gff` per genome |
+| SNP analysis | `1.fna`, `2.fna` (assembled genomes), `Ref.gbk` (reference) |
 
-viuslzie one oepr
-nice_opern.gbk
-and
-
-Gene presnse/abasne analysis
-and
-aligna and vauuslzi two operons
-
-snp analysis
-1.fna
-2.fna
-Ref.gbk
-```
 
 ## 1. Visualize one genome (GenoVi)
 
