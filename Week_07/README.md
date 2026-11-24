@@ -14,6 +14,10 @@ A hands-on tutorial for visualizing and comparing genomes, operons, gene content
 7. [Troubleshooting](#troubleshooting)
 
 ---
+```bash
+Input files
+
+```
 
 ## 1. Visualize one genome (GenoVi)
 
