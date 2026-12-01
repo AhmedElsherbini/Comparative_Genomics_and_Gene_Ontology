@@ -35,51 +35,10 @@ Bacterial genome assemblies (FASTA)
                        iPHoP
                          │
                          ▼
-             Integrated prophage analysis
+              Prophage analysis
 ```
 
 ## 1. Requirements
-
-### Software
-
-- Linux (Ubuntu recommended)
-- Conda or Mamba
-- Git
-- Basic command-line knowledge
-
-Install Miniforge/Mamba if not already available:
-
-https://github.com/conda-forge/miniforge
-
-Check the installation:
-
-```bash
-conda --version
-mamba --version
-```
-
-If Mamba is unavailable, you can use Conda instead.
-
-### Input data
-
-The input consists of assembled bacterial genome sequences in FASTA format.
-
-Supported extensions commonly include:
-
-```text
-.fasta
-.fa
-.fna
-```
-
-Example:
-
-```text
-genomes/
-├── isolate_01.fasta
-├── isolate_02.fasta
-└── isolate_03.fasta
-```
 
 Ideally, genome assemblies should be reasonably complete and free of major contamination because fragmented or contaminated assemblies can affect prophage detection and downstream predictions.
 
