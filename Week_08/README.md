@@ -1,2 +1,697 @@
 # 📅 Week 8  — Phage Genomics ​
 ​
+# Prophage Identification and Characterization Pipeline
+
+A step-by-step bioinformatics workflow for identifying prophage regions in bacterial genome assemblies and characterizing their quality, genomic features, taxonomy, lifestyle, and potential bacterial hosts.
+
+This tutorial uses **Conda/Mamba** to manage software environments and databases.
+
+## Workflow overview
+
+```text
+Bacterial genome assemblies (FASTA)
+              │
+              ▼
+       1. Prophage detection
+           geNomad
+              │
+              ▼
+       2. Quality assessment
+           CheckV
+              │
+              ▼
+       3. Genome annotation
+           Pharokka
+              │
+              ├──────────────────────┐
+              ▼                      ▼
+       4. Taxonomic             5. Lifestyle
+       classification           prediction
+       taxmyPHAGE                BACPHLIP
+              │                      │
+              └──────────┬───────────┘
+                         ▼
+                  6. Host prediction
+                       iPHoP
+                         │
+                         ▼
+             Integrated prophage analysis
+```
+
+## 1. Requirements
+
+### Software
+
+- Linux (Ubuntu recommended)
+- Conda or Mamba
+- Git
+- Basic command-line knowledge
+
+Install Miniforge/Mamba if not already available:
+
+https://github.com/conda-forge/miniforge
+
+Check the installation:
+
+```bash
+conda --version
+mamba --version
+```
+
+If Mamba is unavailable, you can use Conda instead.
+
+### Input data
+
+The input consists of assembled bacterial genome sequences in FASTA format.
+
+Supported extensions commonly include:
+
+```text
+.fasta
+.fa
+.fna
+```
+
+Example:
+
+```text
+genomes/
+├── isolate_01.fasta
+├── isolate_02.fasta
+└── isolate_03.fasta
+```
+
+Ideally, genome assemblies should be reasonably complete and free of major contamination because fragmented or contaminated assemblies can affect prophage detection and downstream predictions.
+
+---
+
+# 2. Prophage detection using geNomad
+
+## Introduction
+
+[geNomad](https://github.com/apcamargo/genomad) identifies viruses and plasmids in genomic sequences using marker genes, sequence composition, and machine-learning-based classification.
+
+It can identify:
+
+- Viral sequences
+- Prophage regions integrated into bacterial genomes
+- Extrachromosomal viral sequences
+- Viral taxonomy
+- Functional annotations of viral proteins
+
+## Create the Conda environment
+
+```bash
+mamba create -n genomad -c conda-forge -c bioconda genomad
+```
+
+Activate the environment:
+
+```bash
+conda activate genomad
+```
+
+Check the installation:
+
+```bash
+genomad --version
+```
+
+## Download the geNomad database
+
+The geNomad database is required for analysis.
+
+```bash
+mkdir -p ~/databases/genomad
+
+genomad download-database ~/databases/genomad
+```
+
+## Run geNomad
+
+Create an output directory:
+
+```bash
+mkdir -p results/genomad
+```
+
+Run the end-to-end workflow:
+
+```bash
+genomad end-to-end \
+    --threads 16 \
+    --cleanup \
+    genomes/isolate_01.fasta \
+    results/genomad/isolate_01 \
+    ~/databases/genomad
+```
+
+For multiple genomes, run the analysis separately for each genome or prepare a batch-processing script.
+
+### Important outputs
+
+The output directory contains several files and subdirectories, including:
+
+| Output | Description |
+|---|---|
+| `virus.fna` | Predicted viral sequences |
+| `virus_summary.tsv` | Summary of viral predictions |
+| `virus_genes.tsv` | Viral gene annotations |
+| `virus_proteins.faa` | Predicted viral proteins |
+| `provirus.fna` | Predicted proviral sequences, where detected |
+| `provirus_summary.tsv` | Summary of provirus predictions |
+
+The exact output structure may vary between geNomad versions.
+
+### Extract predicted prophages
+
+For integrated prophages, prioritize the prophirus/provirus-related output from geNomad.
+
+Inspect the summary tables to identify the predicted prophage regions and their coordinates.
+
+The extracted viral sequences should be used for downstream quality assessment and characterization.
+
+---
+
+# 3. Prophage quality assessment using CheckV
+
+## Introduction
+
+[CheckV](https://github.com/CheckV/CheckV) estimates the quality of viral genomes by assessing:
+
+- Genome completeness
+- Contamination
+- Host-derived sequence contamination
+- Viral genome quality category
+
+This step is important because prophage sequences extracted from bacterial genomes may contain flanking host DNA or may represent incomplete prophages.
+
+## Create the Conda environment
+
+```bash
+mamba create -n checkv -c conda-forge -c bioconda checkv
+```
+
+Activate the environment:
+
+```bash
+conda activate checkv
+```
+
+Check the installation:
+
+```bash
+checkv --version
+```
+
+## Download the CheckV database
+
+```bash
+mkdir -p ~/databases/checkv
+
+checkv download_database ~/databases/checkv
+```
+
+## Run CheckV
+
+Use the viral/prophage FASTA sequences generated by geNomad.
+
+```bash
+mkdir -p results/checkv
+
+checkv end_to_end \
+    results/genomad/isolate_01/provirus.fna \
+    results/checkv/isolate_01 \
+    -d ~/databases/checkv \
+    -t 16
+```
+
+If the input contains extracted prophage sequences from multiple bacterial genomes, use a combined FASTA file.
+
+## Important outputs
+
+| Output | Description |
+|---|---|
+| `quality_summary.tsv` | Completeness, contamination and quality estimates |
+| `completeness.tsv` | Genome completeness estimates |
+| `contamination.tsv` | Contamination estimates |
+| `proviruses.fna` | Provirus sequences after host-flanking sequence removal, when applicable |
+| `viral_genomes.fna` | Viral sequences selected by CheckV |
+
+## Interpretation
+
+CheckV classifies viral genomes according to their estimated quality.
+
+Typical categories include:
+
+- Complete
+- High-quality
+- Medium-quality
+- Low-quality
+- Not-determined
+
+The classification depends on genome completeness and other quality metrics.
+
+For downstream analysis, retain the quality information rather than automatically discarding every incomplete prophage.
+
+Incomplete prophages may still contain biologically relevant genes, including antimicrobial resistance-related genes, virulence-associated genes, defense systems, and metabolic genes.
+
+---
+
+# 4. Genome annotation using Pharokka
+
+## Introduction
+
+[Pharokka](https://github.com/gbouras13/pharokka) is a rapid annotation tool designed specifically for bacteriophage genomes.
+
+It performs:
+
+- Gene prediction
+- CDS annotation
+- Functional annotation
+- tRNA identification
+- Identification of phage-associated functional categories
+- Annotation using PHROGs and other databases
+
+## Create the Conda environment
+
+```bash
+mamba create -n pharokka -c conda-forge -c bioconda pharokka
+```
+
+Activate the environment:
+
+```bash
+conda activate pharokka
+```
+
+Check the installation:
+
+```bash
+pharokka --version
+```
+
+## Download the Pharokka database
+
+```bash
+mkdir -p ~/databases/pharokka
+
+pharokka install -o ~/databases/pharokka
+```
+
+The database is relatively large. Ensure that sufficient disk space is available.
+
+## Run annotation
+
+```bash
+mkdir -p results/pharokka
+
+pharokka run \
+    -i results/checkv/isolate_01/viral_genomes.fna \
+    -o results/pharokka/isolate_01 \
+    -d ~/databases/pharokka \
+    -t 16
+```
+
+For a single prophage genome, you may also use its individual FASTA file.
+
+## Important outputs
+
+| Output | Description |
+|---|---|
+| `.gbk` | Annotated GenBank file |
+| `.gff` | Genome annotation in GFF format |
+| `.faa` | Predicted protein sequences |
+| `.ffn` | Predicted nucleotide sequences of genes |
+| `.tsv` | Annotation tables |
+| `.csv` | Summary information |
+
+## Annotation interpretation
+
+Phage genomes typically contain genes associated with:
+
+- DNA replication
+- DNA packaging
+- Structural proteins
+- Head and capsid assembly
+- Tail assembly
+- Host recognition
+- Lysis
+- Lysogeny
+- Integration and excision
+- Regulatory functions
+
+Many genes may remain annotated as hypothetical proteins. This is expected in phage genomics and does not necessarily mean that the genes are nonfunctional.
+
+---
+
+# 5. Taxonomic classification using taxmyPHAGE
+
+## Introduction
+
+[taxmyPHAGE](https://github.com/amillard/tax_myPHAGE) is designed for automated taxonomic classification of double-stranded DNA bacteriophages.
+
+The tool uses:
+
+1. MASH-based similarity searches to identify related phages
+2. BLASTn comparisons
+3. Genomic similarity assessment
+4. Existing ICTV-classified phage genomes
+
+It can help classify phages at the genus and species levels.
+
+## Create the Conda environment
+
+```bash
+mamba create -n taxmyphage -c conda-forge -c bioconda taxmyphage
+```
+
+Activate:
+
+```bash
+conda activate taxmyphage
+```
+
+## Install the databases
+
+```bash
+taxmyphage install
+```
+
+If you want to use a custom database location:
+
+```bash
+taxmyphage install -db ~/databases/taxmyphage
+```
+
+## Run taxonomic classification
+
+```bash
+mkdir -p results/taxmyphage
+
+taxmyphage run \
+    -i results/checkv/isolate_01/viral_genomes.fna \
+    -o results/taxmyphage/isolate_01 \
+    -t 16
+```
+
+If using a custom database directory:
+
+```bash
+taxmyphage run \
+    -i results/checkv/isolate_01/viral_genomes.fna \
+    -o results/taxmyphage/isolate_01 \
+    -t 16 \
+    -db ~/databases/taxmyphage
+```
+
+## Interpretation
+
+Taxonomic assignments should be interpreted alongside:
+
+- Genome completeness
+- Genome length
+- Genomic similarity to reference phages
+- BLASTn results
+- Phylogenetic relationships
+- Current ICTV taxonomy
+
+A phage that does not match an existing genus may represent an unclassified or potentially novel lineage.
+
+Taxonomic predictions are computational assignments and should not be considered formal taxonomic descriptions.
+
+---
+
+# 6. Lifestyle prediction using BACPHLIP
+
+## Introduction
+
+[BACPHLIP](https://github.com/adamhockenberry/bacphlip) predicts bacteriophage lifestyle using genomic features and machine-learning approaches.
+
+It predicts whether a phage is more likely to have:
+
+- A temperate lifestyle
+- An obligately lytic lifestyle
+
+The prediction is based on genomic characteristics associated with lysogeny and lytic replication.
+
+## Create the Conda environment
+
+```bash
+mamba create -n bacphlip -c conda-forge -c bioconda bacphlip
+```
+
+Activate:
+
+```bash
+conda activate bacphlip
+```
+
+Check the installation:
+
+```bash
+bacphlip --help
+```
+
+## Run BACPHLIP
+
+The command-line interface can differ between installed versions. Check the installed version's available commands:
+
+```bash
+bacphlip --help
+```
+
+Use the prediction command documented for your installed version and provide the viral genome FASTA as input.
+
+For example, the input should be the quality-assessed prophage sequences:
+
+```text
+results/checkv/isolate_01/viral_genomes.fna
+```
+
+Save the output in:
+
+```text
+results/bacphlip/isolate_01/
+```
+
+## Interpretation
+
+BACPHLIP provides a prediction of phage lifestyle.
+
+### Temperate phages
+
+Temperate phages may:
+
+- Integrate into the bacterial chromosome
+- Establish lysogeny
+- Replicate as prophages
+- Enter the lytic cycle under specific conditions
+
+### Virulent phages
+
+Virulent phages are generally associated with an obligately lytic replication cycle.
+
+### Important considerations
+
+Lifestyle predictions should be interpreted together with genomic evidence.
+
+Look for:
+
+- Integrases
+- Repressors
+- Exciseases
+- Lysogeny-associated regulatory proteins
+- Lysis genes
+- Replication-related genes
+
+BACPHLIP prediction alone does not experimentally establish the lifestyle of a phage.
+
+---
+
+# 7. Host prediction using iPHoP
+
+## Introduction
+
+[iPHoP](https://github.com/snayfach/iPHoP) is an integrated tool for predicting interactions between viruses and their bacterial or archaeal hosts.
+
+It combines multiple prediction approaches, including:
+
+- CRISPR spacer matching
+- Sequence similarity
+- Genomic composition
+- Other host-prediction approaches
+
+The output can provide host predictions at different taxonomic levels.
+
+## Create the Conda environment
+
+```bash
+mamba create -n iphop -c conda-forge -c bioconda iphop
+```
+
+Activate:
+
+```bash
+conda activate iphop
+```
+
+Check the installation:
+
+```bash
+iphop --help
+```
+
+## Download the iPHoP database
+
+The iPHoP database is very large and requires substantial disk space.
+
+Create a database directory:
+
+```bash
+mkdir -p ~/databases/iphop
+```
+
+Download the database using the version and download command documented by your installed iPHoP version.
+
+For example, database versions can be specified using:
+
+```bash
+iphop download --db_dir ~/databases/iphop
+```
+
+Consult the official documentation for the appropriate database version and installation requirements.
+
+## Run host prediction
+
+```bash
+mkdir -p results/iphop/isolate_01
+```
+
+Example:
+
+```bash
+iphop predict \
+    --virus results/checkv/isolate_01/viral_genomes.fna \
+    --host genomes/isolate_01.fasta \
+    --db ~/databases/iphop \
+    --out_dir results/iphop/isolate_01
+```
+
+The bacterial genome assembly can be supplied as the host reference when analyzing prophages recovered from a known bacterial genome.
+
+For analysis of viral genomes without a known host, use the input and database configuration recommended by the iPHoP documentation for host prediction.
+
+## Interpretation
+
+iPHoP may provide predicted hosts at several taxonomic levels, including:
+
+- Species
+- Genus
+- Family
+
+The confidence of the prediction should be considered.
+
+Host predictions are computational hypotheses and require experimental validation where possible.
+
+---
+
+# 8. Suggested directory structure
+
+Organizing the analysis into separate directories makes the workflow reproducible and easier to troubleshoot.
+
+```text
+prophage_analysis/
+│
+├── genomes/
+│   ├── isolate_01.fasta
+│   ├── isolate_02.fasta
+│   └── isolate_03.fasta
+│
+├── databases/
+│   ├── genomad/
+│   ├── checkv/
+│   ├── pharokka/
+│   ├── taxmyphage/
+│   └── iphop/
+│
+├── results/
+│   ├── genomad/
+│   ├── checkv/
+│   ├── pharokka/
+│   ├── taxmyphage/
+│   ├── bacphlip/
+│   └── iphop/
+│
+├── scripts/
+│   └── run_pipeline.sh
+│
+└── README.md
+```
+
+---
+
+# 9. Reproducibility
+
+Export the environment specifications after installation.
+
+For example:
+
+```bash
+conda activate genomad
+conda env export --no-builds > genomad_environment.yml
+```
+
+Repeat this for each environment.
+
+Alternatively, export a minimal environment specification:
+
+```bash
+conda env export --from-history > genomad_environment.yml
+```
+
+Record the following information for each analysis:
+
+- Tool version
+- Database version
+- Input genome
+- Parameters used
+- Date of analysis
+- Genome quality
+- Prediction confidence
+
+This information is important when comparing results across datasets or reproducing analyses in the future.
+
+---
+
+# 10. Final interpretation of prophage characterization
+
+The combined workflow provides complementary information about each prophage.
+
+| Analysis | Tool | Main information |
+|---|---|---|
+| Identification | geNomad | Prophage detection |
+| Quality control | CheckV | Completeness and contamination |
+| Annotation | Pharokka | Gene prediction and function |
+| Taxonomy | taxmyPHAGE | Genus/species classification |
+| Lifestyle | BACPHLIP | Temperate/lytic lifestyle prediction |
+| Host prediction | iPHoP | Potential bacterial or archaeal host |
+
+Combining these analyses allows a more comprehensive characterization of prophages in bacterial genomes.
+
+However, no single tool provides definitive evidence for prophage activity, host range, lifestyle, or biological function. Predictions should be interpreted together with genome structure, sequence similarity, phylogenetic analysis, and experimental evidence.
+
+---
+
+## References and useful links
+
+- [geNomad GitHub](https://github.com/apcamargo/genomad)
+- [geNomad Documentation](https://portal.nersc.gov/genomad/)
+- [CheckV GitHub](https://github.com/CheckV/CheckV)
+- [Pharokka GitHub](https://github.com/gbouras13/pharokka)
+- [Pharokka Documentation](https://pharokka.readthedocs.io/)
+- [taxmyPHAGE GitHub](https://github.com/amillard/tax_myPHAGE)
+- [taxmyPHAGE Web Server](https://phagecompass.ku.dk/)
+- [BACPHLIP GitHub](https://github.com/adamhockenberry/bacphlip)
+- [iPHoP GitHub](https://github.com/snayfach/iPHoP)
+
