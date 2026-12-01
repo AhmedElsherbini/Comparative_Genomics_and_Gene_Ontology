@@ -217,7 +217,7 @@ Incomplete prophages may still contain biologically relevant genes, including an
 
 ---
 
-# 4. Genome annotation using Pharokka
+# 4. Genome annotation using Pharokka (You can use Prokka)
 
 ## Introduction
 
